@@ -1,0 +1,153 @@
+[gd_scene format=3 uid="uid://c2n08xpyaoc4d"]
+
+[ext_resource type="Script" uid="uid://dotbpnfiimaof" path="res://scripts/player.gd" id="1_g2els"]
+[ext_resource type="Texture2D" uid="uid://x6723vs2j0au" path="res://sprites/firefly_dash.png" id="2_dqkch"]
+[ext_resource type="Texture2D" uid="uid://dvcqavwwt78mm" path="res://sprites/firefly_idle.png" id="3_qlg0r"]
+[ext_resource type="Texture2D" uid="uid://c18rgigoix8lr" path="res://sprites/fly_1.png" id="3_tuyoq"]
+[ext_resource type="Texture2D" uid="uid://bsawuw5sey3jl" path="res://sprites/fly_3.png" id="4_fjrip"]
+[ext_resource type="Texture2D" uid="uid://gnatxg4pe2r0" path="res://sprites/spear_attack.png" id="6_fjrip"]
+[ext_resource type="Texture2D" uid="uid://dgwencitepmqx" path="res://sprites/shield.png" id="6_tuyoq"]
+[ext_resource type="Texture2D" uid="uid://0scpmhihcslb" path="res://sprites/provisory particle.png" id="8_smehm"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pitpm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_dqkch")
+}],
+"loop": 1,
+"name": &"dash",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_tuyoq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_fjrip")
+}],
+"loop": 1,
+"name": &"flying",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_qlg0r")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pitpm"]
+radius = 61.204575
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_esmnr"]
+size = Vector2(462.5, 100)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_esmnr"]
+radius = 63.0
+height = 220.0
+
+[sub_resource type="Gradient" id="Gradient_g2els"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_esmnr"]
+gradient = SubResource("Gradient_g2els")
+fill = 1
+fill_from = Vector2(0.5, 0.5043478)
+fill_to = Vector2(0.9173913, 0.12608695)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pitpm"]
+size = Vector2(46, 389.5)
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1368999555]
+script = ExtResource("1_g2els")
+
+[node name="RayRightWall" type="RayCast2D" parent="." unique_id=1740444172]
+target_position = Vector2(194, 0)
+
+[node name="RayLeftWall" type="RayCast2D" parent="." unique_id=1365397902]
+target_position = Vector2(-142, 1)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=622369842]
+light_mask = 2
+scale = Vector2(0.2, 0.2)
+sprite_frames = SubResource("SpriteFrames_pitpm")
+animation = &"dash"
+frame_progress = 0.1500168
+flip_h = true
+
+[node name="HurtBox" type="Area2D" parent="." unique_id=1550020408 groups=["hurtbox_player"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=1244657202]
+position = Vector2(18, 32)
+shape = SubResource("CircleShape2D_pitpm")
+
+[node name="Spear_pivot" type="Marker2D" parent="." unique_id=6966999]
+position = Vector2(39, 33)
+
+[node name="SpriteSpear" type="Sprite2D" parent="Spear_pivot" unique_id=2047331993]
+position = Vector2(241.99997, 11.999996)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("6_fjrip")
+flip_h = true
+
+[node name="hitboxSpear" type="Area2D" parent="Spear_pivot" unique_id=575184558 groups=["spear"]]
+position = Vector2(-39, -33)
+
+[node name="SpearCollision" type="CollisionShape2D" parent="Spear_pivot/hitboxSpear" unique_id=87447523]
+position = Vector2(242.25, 43)
+shape = SubResource("RectangleShape2D_esmnr")
+disabled = true
+debug_color = Color(0.68523085, 0.5861341, 0, 0.41960785)
+
+[node name="Pushbox" type="CollisionShape2D" parent="." unique_id=1649695235]
+position = Vector2(39, 33)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_esmnr")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1675073821]
+unique_name_in_owner = true
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1948831574]
+position = Vector2(-8, 7)
+scale = Vector2(11.109375, 9.96875)
+color = Color(0.99793345, 0.9979333, 1.6942024e-05, 1)
+texture = SubResource("GradientTexture2D_esmnr")
+
+[node name="Shield" type="StaticBody2D" parent="." unique_id=1633285599]
+visible = false
+z_index = 2
+
+[node name="Shield_sprite" type="Sprite2D" parent="Shield" unique_id=1082014150]
+position = Vector2(-180.00002, -24)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("6_tuyoq")
+offset = Vector2(4.491211, -1.9889555)
+
+[node name="shield_collision" type="CollisionShape2D" parent="Shield" unique_id=933316003]
+position = Vector2(-233, -25)
+shape = SubResource("RectangleShape2D_pitpm")
+disabled = true
+
+[node name="dash_anim_limit" type="Timer" parent="." unique_id=1958467305]
+one_shot = true
+
+[node name="Timer_die" type="Timer" parent="." unique_id=1669184486]
+one_shot = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1795994241]
+visible = false
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=1793323198]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 296.0
+offset_right = -172.0
+offset_bottom = -422.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("8_smehm")
+expand_mode = 1

@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://c1gjnaefu4cls"]
+
+[ext_resource type="Texture2D" uid="uid://m37awgdmndvj" path="res://sprites/snail.png" id="1_hd5we"]
+
+[sub_resource type="GDScript" id="GDScript_pitpm"]
+script/source = "extends CharacterBody2D
+
+@onready var ray_cast_2d: RayCast2D = $RayCast2D
+@onready var ray_cast_2d_2: RayCast2D = $RayCast2D2
+@onready var sprite_2d: Sprite2D = $Sprite2D
+@onready var hit_box_hurtbox: Area2D = $HitBox_Hurtbox
+@export var turned_vertical:bool
+var direita = true
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _physics_process(delta: float) -> void:
+	
+	if !ray_cast_2d.is_colliding() and ray_cast_2d_2.is_colliding():
+		direita = false
+	if !ray_cast_2d_2.is_colliding() and ray_cast_2d.is_colliding():
+		direita = true
+	
+	if turned_vertical == false:
+		sprite_2d.flip_h = direita
+	else:
+		sprite_2d.flip_h = !direita
+	if direita:
+		velocity.x = 10
+		
+	elif !direita:
+		velocity.x = -10
+		
+	for area in hit_box_hurtbox.get_overlapping_areas():
+		if area.is_in_group(\"spear\"):
+			queue_free()
+	
+	move_and_slide()
+		
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pitpm"]
+size = Vector2(74, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_esmnr"]
+size = Vector2(85, 97)
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=517375821]
+script = SubResource("GDScript_pitpm")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1150480859]
+position = Vector2(-7.2500043, -8.500008)
+scale = Vector2(0.06475, 0.07149999)
+texture = ExtResource("1_hd5we")
+
+[node name="RayCast2D2" type="RayCast2D" parent="." unique_id=2010568192]
+target_position = Vector2(-56, 40)
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=55839138]
+target_position = Vector2(56, 40)
+
+[node name="Pushbox" type="CollisionShape2D" parent="." unique_id=2052666455]
+position = Vector2(-8, 24)
+shape = SubResource("RectangleShape2D_pitpm")
+
+[node name="HitBox_Hurtbox" type="Area2D" parent="." unique_id=447400040 groups=["enemy_hurtbox"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox_Hurtbox" unique_id=10005917]
+position = Vector2(0, -16)
+shape = SubResource("RectangleShape2D_esmnr")

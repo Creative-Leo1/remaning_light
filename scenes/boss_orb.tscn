@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://cswtiie1p3ob6"]
+
+[ext_resource type="Texture2D" uid="uid://51xyrdqkxwtg" path="res://sprites/boss_orb.png" id="1_ydg3s"]
+
+[sub_resource type="GDScript" id="GDScript_pitpm"]
+script/source = "extends Area2D
+
+@onready var timer: Timer = $Timer
+@onready var area_2d: Area2D = $\".\"
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	timer.start(4)
+
+
+func _process(delta: float) -> void:
+	for area in area_2d.get_overlapping_areas():
+		if area.is_in_group(\"final_kill_group\"):
+			queue_free()
+	position.x -= 10
+	#if timer.time_left == 0.0:
+		#queue_free()
+		
+	pass
+"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pitpm"]
+radius = 96.0
+
+[node name="Area2D" type="Area2D" unique_id=2003595480 groups=["boss_hitbox"]]
+script = SubResource("GDScript_pitpm")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=422462005]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_ydg3s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=935593302]
+position = Vector2(0, 8)
+shape = SubResource("CircleShape2D_pitpm")
+
+[node name="Timer" type="Timer" parent="." unique_id=1945353684]
+one_shot = true

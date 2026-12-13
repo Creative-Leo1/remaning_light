@@ -1,0 +1,364 @@
+[gd_scene format=3 uid="uid://b6vufudyda2nv"]
+
+[ext_resource type="Script" uid="uid://dppxalamhuofg" path="res://scripts/main_menu.gd" id="1_l6cm7"]
+[ext_resource type="Texture2D" uid="uid://dfxhib004isr" path="res://sprites/fundo_1.png" id="2_5dd4i"]
+[ext_resource type="Texture2D" uid="uid://c41ep780g3trk" path="res://sprites/bush.png" id="2_jk1qb"]
+[ext_resource type="Texture2D" uid="uid://drfigng2ei6ab" path="res://sprites/exit_button.png" id="2_rtw2f"]
+[ext_resource type="Texture2D" uid="uid://dsod8i211ckd2" path="res://sprites/loading_1.png" id="2_wu84c"]
+[ext_resource type="Texture2D" uid="uid://ogllh2lvn87h" path="res://sprites/loading_2.png" id="3_8ln24"]
+[ext_resource type="Texture2D" uid="uid://kjqpoyiwmyxx" path="res://sprites/Play_button.png" id="3_oa1go"]
+[ext_resource type="Texture2D" uid="uid://0scpmhihcslb" path="res://sprites/provisory particle.png" id="4_oa1go"]
+[ext_resource type="Texture2D" uid="uid://bvxf5ou0ceebu" path="res://sprites/loading_3.png" id="4_rtw2f"]
+[ext_resource type="Texture2D" uid="uid://baaugd6yxn81l" path="res://sprites/firefly_particle_provisory.png" id="8_tbmy8"]
+[ext_resource type="Texture2D" uid="uid://df2wo2dqgdxxr" path="res://sprites/title.png" id="11_lgwnu"]
+[ext_resource type="AudioStream" uid="uid://cly8xodjmq6qn" path="res://menu_music.mp3" id="12_flqon"]
+
+[sub_resource type="Gradient" id="Gradient_oa1go"]
+colors = PackedColorArray(0.93713987, 0.93713987, 0.93713987, 1, 0.10726303, 0.10726303, 0.10726303, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_tbnax"]
+gradient = SubResource("Gradient_oa1go")
+fill = 1
+fill_from = Vector2(0.4869565, 0.47391304)
+fill_to = Vector2(0.96086955, 0.78695655)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_dqkch"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 128.0
+direction = Vector3(0, -200, 0)
+spread = 180.0
+initial_velocity_max = 43.01
+linear_accel_min = -2.2351742e-06
+linear_accel_max = -2.2351742e-06
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_qlg0r"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 128.0
+inherit_velocity_ratio = 0.835
+direction = Vector3(0, -200, 0)
+spread = 90.0
+initial_velocity_max = 80.65
+
+[sub_resource type="Animation" id="Animation_bqqt6"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-72, -1000)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ColorRect:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AnimatedSprite2D:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("FireflyParticleProvisory:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("FireflyParticleProvisory:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1544, -111.99994)]
+}
+
+[sub_resource type="Animation" id="Animation_jk1qb"]
+resource_name = "exit"
+length = 2.5000000000000004
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.88),
+"transitions": PackedFloat32Array(2.2973962, 1),
+"update": 0,
+"values": [Vector2(-88, -920), Vector2(-64, -136)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("FireflyParticleProvisory:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.88, 1.66, 2.25, 2.29, 2.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("FireflyParticleProvisory:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.88, 1.66, 2.5),
+"transitions": PackedFloat32Array(2.29, 0.30778614, 4.287094, 1),
+"update": 0,
+"values": [Vector2(584.00006, -48.000015), Vector2(568, 727.9999), Vector2(576, 160.00006), Vector2(576, 344)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = false
+tracks/3/path = NodePath("ColorRect:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.88),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_wu84c"]
+resource_name = "loading_screen_appear"
+length = 4.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.85, 1.2666667, 1.59, 1.91, 2.26),
+"transitions": PackedFloat32Array(3.363585, 0.26794338, 4, 0.4061263, 2.4622889, 2.6390157),
+"update": 0,
+"values": [Vector2(-56, -856), Vector2(-88, -208), Vector2(-80, -328), Vector2(-72, -208), Vector2(-72, -272), Vector2(-72, -208)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = false
+tracks/1/path = NodePath("ColorRect:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.85, 1.23, 1.59, 1.91, 2.26),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AnimatedSprite2D:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 3.12, 3.98),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8ln24"]
+_data = {
+&"RESET": SubResource("Animation_bqqt6"),
+&"exit": SubResource("Animation_jk1qb"),
+&"loading_screen_appear": SubResource("Animation_wu84c")
+}
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tdhi0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_wu84c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_8ln24")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_rtw2f")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 1.0
+}]
+
+[node name="MainMenu" type="Control" unique_id=90064841]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_l6cm7")
+
+[node name="Control" type="Control" parent="." unique_id=785391388]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="SpriteBackground" type="Sprite2D" parent="Control" unique_id=140113634]
+position = Vector2(576.00006, 296.00003)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("2_5dd4i")
+
+[node name="Bush" type="Sprite2D" parent="Control" unique_id=2104434184]
+position = Vector2(1072, 584)
+rotation = -0.5235988
+scale = Vector2(0.22599998, 0.20400001)
+texture = ExtResource("2_jk1qb")
+
+[node name="Bush2" type="Sprite2D" parent="Control" unique_id=1813737263]
+position = Vector2(56, 7.999878)
+rotation = 1.8325958
+scale = Vector2(0.22599998, 0.20400001)
+texture = ExtResource("2_jk1qb")
+
+[node name="ExitButton_sprite" type="Sprite2D" parent="." unique_id=1844864914]
+position = Vector2(224, 464)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("2_rtw2f")
+
+[node name="PlayButton_sprite" type="Sprite2D" parent="." unique_id=159244259]
+position = Vector2(960, 216)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("3_oa1go")
+
+[node name="Title" type="Sprite2D" parent="." unique_id=107953732]
+position = Vector2(456, 160)
+scale = Vector2(0.3, 0.196)
+texture = ExtResource("11_lgwnu")
+
+[node name="Label" type="Label" parent="." unique_id=387950264]
+layout_mode = 0
+offset_left = 664.0
+offset_top = 600.0
+offset_right = 1176.0
+offset_bottom = 728.0
+theme_override_font_sizes/font_size = 20
+text = "*Put your own music for the best experience!"
+
+[node name="play" type="Button" parent="." unique_id=1946568832]
+layout_mode = 0
+offset_left = 768.0
+offset_top = 104.0
+offset_right = 1110.0
+offset_bottom = 352.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 42
+flat = true
+
+[node name="Play_light" type="PointLight2D" parent="." unique_id=109381164]
+position = Vector2(919.99994, 223.69998)
+rotation = 3.1415927
+scale = Vector2(6.648885, -4.734669)
+energy = 0.0
+texture = SubResource("GradientTexture2D_tbnax")
+
+[node name="Play_Particles" type="GPUParticles2D" parent="." unique_id=804651432]
+position = Vector2(928, 232)
+emitting = false
+texture = ExtResource("4_oa1go")
+lifetime = 4.0
+process_material = SubResource("ParticleProcessMaterial_dqkch")
+
+[node name="exit" type="Button" parent="." unique_id=969714130]
+layout_mode = 0
+offset_left = 88.0
+offset_top = 304.0
+offset_right = 390.0
+offset_bottom = 616.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 42
+flat = true
+
+[node name="Exit_light" type="PointLight2D" parent="." unique_id=1899562770]
+position = Vector2(256, 463.99997)
+scale = Vector2(6.8082294, 4.998564)
+energy = 0.0
+texture = SubResource("GradientTexture2D_tbnax")
+
+[node name="Exit_particles" type="GPUParticles2D" parent="." unique_id=648743902]
+position = Vector2(232, 480)
+emitting = false
+texture = ExtResource("4_oa1go")
+lifetime = 4.0
+process_material = SubResource("ParticleProcessMaterial_qlg0r")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=617528079]
+libraries/ = SubResource("AnimationLibrary_8ln24")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1014773061]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -72.0
+offset_top = -1000.0
+offset_right = 56.0
+offset_bottom = -792.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0.18406668, 0.07805131, 1)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=450952181]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(576, 344)
+scale = Vector2(0.25, 0.25)
+sprite_frames = SubResource("SpriteFrames_tdhi0")
+autoplay = "default"
+frame = 1
+frame_progress = 0.44041568
+
+[node name="FireflyParticleProvisory" type="Sprite2D" parent="." unique_id=536662992]
+position = Vector2(1544, -111.99994)
+scale = Vector2(0.1, 0.08)
+texture = ExtResource("8_tbmy8")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1095714345]
+stream = ExtResource("12_flqon")
+autoplay = true
+
+[connection signal="mouse_entered" from="play" to="." method="_on_play_mouse_entered"]
+[connection signal="mouse_exited" from="play" to="." method="_on_play_mouse_exited"]
+[connection signal="pressed" from="play" to="." method="_on_play_pressed"]
+[connection signal="mouse_entered" from="exit" to="." method="_on_exit_mouse_entered"]
+[connection signal="mouse_exited" from="exit" to="." method="_on_exit_mouse_exited"]
+[connection signal="pressed" from="exit" to="." method="_on_exit_pressed"]
